@@ -1,0 +1,5 @@
+import {BrowserRouter,Routes,Route,Link,useParams,Navigate} from "react-router-dom";
+const courses=[{id:"1",name:"Estructuras de Datos II",teacher:"Jonathan López"},{id:"2",name:"Programación Web",teacher:"Docente del curso"},{id:"3",name:"Bases de Datos",teacher:"Docente del curso"}];
+function Home(){return <section className="panel"><h2>Mis cursos</h2><p>Selecciona un curso para ver su información.</p>{courses.map(c=><article className="item" key={c.id}><Link to={"/courses/"+c.id}>{c.name}</Link></article>)}</section>}
+function CourseDetail(){const {id}=useParams();const course=courses.find(c=>c.id===id);if(!course)return <p>Curso no encontrado</p>;return <section className="panel"><h2>{course.name}</h2><p>Profesor: {course.teacher}</p><p>Código del curso: {course.id}</p><Link to="/">Volver a cursos</Link></section>}
+export default function App(){return <BrowserRouter><main className="container"><h1>Navegación de cursos</h1><nav><Link to="/">Inicio</Link></nav><Routes><Route path="/" element={<Home/>}/><Route path="/courses/:id" element={<CourseDetail/>}/><Route path="*" element={<Navigate to="/"/>}/></Routes></main></BrowserRouter>}
